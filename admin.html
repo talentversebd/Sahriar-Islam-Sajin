@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portfolio Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Hind Siliguri",sans-serif;background:#0b0a0a;color:#eee8e4;line-height:1.6}
+main{max-width:640px;margin:auto;padding:24px 16px}
+label{display:block;margin:16px 0 4px;font-weight:600}
+input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #6b4a38;background:#2a2a2a;color:#fff;font:inherit}
+button{margin-top:24px;width:100%;padding:13px;border:0;border-radius:99px;background:#a98266;color:#140d09;font:700 16px system-ui;cursor:pointer}
+small{color:#bdb6b1}
+</style>
+</head>
+<body>
+<main>
+<h1>Portfolio Admin</h1>
+<p id="msg" role="status">লোড হচ্ছে...</p>
+<form id="login" hidden>
+<label for="user">Admin Email</label><input id="user" type="email" autocomplete="username" required>
+<label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" required>
+<button>Log In</button>
+</form>
+<form id="f" hidden>
+<label for="name">নাম</label><input id="name" required>
+<label for="role">পদ</label><input id="role">
+<label for="photo">ছবির ফাইলের নাম</label><input id="photo">
+<label for="tagline">Home-এর ছোট বাক্য</label><input id="tagline">
+<label for="about">About</label><textarea id="about" rows="4"></textarea>
+<label for="education">Education</label><small>প্রতি লাইনে একটি: সাল | প্রতিষ্ঠান | বিবরণ</small><textarea id="education" rows="4"></textarea>
+<label for="skills">Skills</label><small>প্রতি লাইনে একটি</small><textarea id="skills" rows="5"></textarea>
+<label for="achievements">Achievements</label><small>প্রতি লাইনে একটি: সাল | অর্জন | বিবরণ</small><textarea id="achievements" rows="4"></textarea>
+<label for="email">Email</label><input id="email" type="email">
+<label for="facebook">Facebook লিংক</label><input id="facebook" type="url" placeholder="https://">
+<label for="linkedin">LinkedIn লিংক</label><input id="linkedin" type="url" placeholder="https://">
+<button id="save">Save</button>
+<button type="button" id="out">Log Out</button>
+</form>
+</main>
+<script src="data.js"></script>
+<script type="module">
+const $=i=>document.getElementById(i);
+const say=t=>$("msg").textContent=t;
+const text=["name","role","photo","tagline","about"],lists=["education","achievements"],links=["email","facebook","linkedin"];
+function fill(m){
+  text.forEach(k=>$(k).value=m[k]||"");
+  links.forEach(k=>$(k).value=m.contact?.[k]||"");
+  $("skills").value=(m.skills||[]).join("\n");
+  lists.forEach(k=>$(k).value=(m[k]||[]).map(x=>[x.year,x.title,x.note].join(" | ")).join("\n"));
+}
+const lines=k=>$(k).value.split("\n").map(s=>s.trim()).filter(Boolean);
+function read(){
+  const d={contact:{}};
+  text.forEach(k=>d[k]=$(k).value.trim());
+  links.forEach(k=>d.contact[k]=$(k).value.trim());
+  d.skills=lines("skills");
+  lists.forEach(k=>d[k]=lines(k).map(l=>{
+    const p=l.split("|").map(s=>s.trim());
+    if(p.length===1)return{year:"",title:p[0],note:""};
+    return{year:p[0],title:p[1],note:p.slice(2).join(" | ")};
+  }));
+  return d;
+}
+try{
+  const {firebaseConfig,MEMBER_ID,SDK}=await import("./firebase-config.js");
+  const [{initializeApp},au,fs]=await Promise.all(["app","auth","firestore"].map(n=>import(SDK+"firebase-"+n+".js")));
+  const app=initializeApp(firebaseConfig),auth=au.getAuth(app);
+  const ref=fs.doc(fs.getFirestore(app),"portfolios",MEMBER_ID);
+  $("login").onsubmit=async e=>{
+    e.preventDefault();say("লগইন হচ্ছে...");
+    try{await au.signInWithEmailAndPassword(auth,$("user").value,$("pass").value);$("pass").value=""}
+    catch(err){say("লগইন হয়নি: "+err.code)}
+  };
+  $("out").onclick=()=>au.signOut(auth);
+  $("f").onsubmit=async e=>{
+    e.preventDefault();$("save").disabled=true;say("Save হচ্ছে...");
+    try{await fs.setDoc(ref,read());say("✅ Save হয়েছে।")}
+    catch(err){say("❌ Save হয়নি: "+err.code)}
+    $("save").disabled=false;scrollTo(0,0);
+  };
+  au.onAuthStateChanged(auth,async user=>{
+    $("login").hidden=!!user;$("f").hidden=true;
+    if(!user){say("Admin অ্যাকাউন্ট দিয়ে লগইন করুন।");return}
+    try{
+      const s=await fs.getDoc(ref);
+      fill(s.exists()?s.data():M);$("f").hidden=false;say("তথ্য বদলে Save চাপুন।");
+    }catch(err){say("তথ্য লোড হয়নি: "+err.code+" (পেজ রিফ্রেশ করুন)")}
+  });
+}catch(err){say("Firebase লোড হয়নি। ইন্টারনেট সংযোগ দেখে রিফ্রেশ করুন।");console.error(err)}
+</script>
+</body>
+</html>

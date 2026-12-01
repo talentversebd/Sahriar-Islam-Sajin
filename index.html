@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahriar Islam Sajin | TVBD</title>
+<style>
+:root{--black:#0b0a0a;--choco:#2b1b14;--card:#2a2a2a;--line:#6b4a38;--gray:#bdb6b1;--c:#a98266}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,"Hind Siliguri",sans-serif;background:var(--black);color:#eee8e4;line-height:1.7}
+header{position:sticky;top:0;background:rgba(11,10,10,.97);border-bottom:1px solid var(--line);padding:12px 16px;z-index:1;text-align:center}
+header b{display:block;letter-spacing:.5px}
+nav{display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:center}
+nav a{color:var(--gray);text-decoration:none;padding:4px 0}
+nav a:hover,nav a:focus{color:#fff;border-bottom:2px solid var(--c)}
+section{padding:48px max(16px,calc(50% - 380px));scroll-margin-top:80px}
+section:nth-of-type(odd){background:var(--choco)}
+section:nth-of-type(even){background:#181818}
+h2{border-left:5px solid var(--c);padding-left:12px;margin-bottom:18px}
+#home{text-align:center;padding-top:64px;padding-bottom:64px;background:linear-gradient(160deg,#0b0a0a,#2b1b14 60%,#333)}
+.avatar{width:160px;height:160px;border-radius:50%;border:4px solid var(--c);margin:0 auto 20px;display:grid;place-items:center;font-size:56px;overflow:hidden;background:var(--card)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+h1{line-height:1.25;margin-bottom:10px}
+.role{color:#e3cbbb;font-weight:700}
+.soon{color:var(--gray);font-style:italic}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--c);border-radius:99px;padding:4px 14px;background:var(--card)}
+.card a{color:inherit}
+footer{text-align:center;background:var(--black);color:var(--gray);padding:22px 16px;border-top:1px solid var(--line)}
+
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;text-align:left;padding:12px max(16px,calc(50% - 500px))}
+.brand{color:#fff;text-decoration:none;font-size:22px;font-weight:800;line-height:1.2}
+.brand span{color:var(--c)}
+.brand small{display:block;font-size:11px;font-weight:400;color:var(--gray)}
+#menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;color:#fff;font-size:22px;padding:4px 12px;cursor:pointer}
+nav a{border-bottom:2px solid transparent}
+nav a.active{color:#fff;border-color:var(--c)}
+#home{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+h1{font-size:clamp(32px,6vw,56px)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.actions a{padding:11px 26px;border-radius:99px;border:1px solid var(--c);color:#fff;text-decoration:none;font-weight:600}
+.actions a:first-child{background:var(--c);color:#140d09}
+@media(max-width:640px){
+#menu{display:block}
+nav{display:none;width:100%;flex-direction:column;margin-top:10px}
+nav.open{display:flex}
+nav a{padding:10px 0}
+}
+section:not(#home){min-height:65vh}
+#contact{min-height:calc(100vh - 140px)}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#home">Sajin<span>.</span><small>TalentVerse Bangladesh</small></a><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button><nav id="nav"></nav></header>
+<main id="main"></main>
+<footer>© 2026 TalentVerse Bangladesh · Member Portfolio</footer>
+<script src="data.js"></script>
+<script>
+function render(){
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const main=document.getElementById("main"),nav=document.getElementById("nav");
+function section(key,label,nodes){
+  if(!nodes.length)nodes=[el("p","Coming soon","soon")];
+  const s=el("section");s.id=key;
+  if(key!=="home")s.append(el("h2",label));
+  s.append(...nodes);main.append(s);
+  const a=el("a",label);a.href="#"+key;nav.append(a);
+}
+const cards=list=>(list||[]).map(x=>{const d=el("div","","card");d.append(el("small",x.year),el("h3",x.title),el("p",x.note));return d});
+{
+  const m=M;
+  const av=el("div",Array.from(m.name)[0],"avatar");
+  if(m.photo){const i=el("img");i.src=m.photo;i.alt=m.name;i.onload=()=>av.replaceChildren(i)}
+  section("home","Home",[av,el("h1",m.name),el("p",m.role,"role"),...(m.tagline?[el("p",m.tagline)]:[])]);
+  const act=el("div","","actions");
+  [["About Me","#about"],["Contact Me","#contact"]].forEach(([t,u])=>{const a=el("a",t);a.href=u;act.append(a)});
+  document.getElementById("home").append(act);
+  section("about","About",m.about?[el("p",m.about)]:[]);
+  section("education","Education",cards(m.education));
+  const chips=el("div","","chips");(m.skills||[]).forEach(s=>chips.append(el("span",s,"chip")));
+  section("skills","Skills",chips.children.length?[chips]:[]);
+  section("achievements","Achievements",cards(m.achievements));
+  const contacts=Object.entries(m.contact||{}).filter(([,v])=>v).map(([k,v])=>{
+    const d=el("div","","card"),a=el("a",k+": "+v);
+    if(k==="email")a.href="mailto:"+v;else if(/^https:\/\//.test(v))a.href=v;
+    d.append(a);return d});
+  section("contact","Contact",contacts);
+}
+
+const btn=document.getElementById("menu");
+const toggle=o=>{nav.classList.toggle("open",o);btn.setAttribute("aria-expanded",o)};
+btn.onclick=()=>toggle(!nav.classList.contains("open"));
+nav.onclick=()=>toggle(false);
+const spy=()=>{
+  let cur="home";
+  main.querySelectorAll("section").forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s.id});
+  if(innerHeight+scrollY>=document.body.scrollHeight-2)cur="contact";
+  nav.querySelectorAll("a").forEach(a=>a.classList.toggle("active",a.hash==="#"+cur));
+};
+addEventListener("scroll",spy,{passive:true});spy();
+}
+</script>
+<script type="module">
+// Firebase থেকে তথ্য আনে; না পেলে data.js-এর তথ্য দেখায়
+async function load(){
+  const {firebaseConfig,MEMBER_ID,SDK}=await import("./firebase-config.js");
+  const [{initializeApp},fs]=await Promise.all([import(SDK+"firebase-app.js"),import(SDK+"firebase-firestore.js")]);
+  const app=initializeApp(firebaseConfig);
+  import(SDK+"firebase-analytics.js").then(a=>a.getAnalytics(app)).catch(()=>{});
+  const snap=await fs.getDoc(fs.doc(fs.getFirestore(app),"portfolios",MEMBER_ID));
+  return snap.exists()?snap.data():null;
+}
+try{
+  const d=await Promise.race([load(),new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),6000))]);
+  if(d)Object.assign(M,d);
+}catch(e){console.warn("Firebase:",e)}
+render();
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</body>
+</html>
