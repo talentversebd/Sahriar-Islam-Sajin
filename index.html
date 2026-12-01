@@ -3,121 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sahriar Islam Sajin | TVBD</title>
+<meta name="theme-color" content="#0b0a0a">
+<meta name="description" content="Personal portfolio of Sahriar Islam Sajin, CEO of TalentVerse Bangladesh.">
+<title>Sahriar Islam Sajin | Personal Portfolio</title>
 <style>
-:root{--black:#0b0a0a;--choco:#2b1b14;--card:#2a2a2a;--line:#6b4a38;--gray:#bdb6b1;--c:#a98266}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,"Hind Siliguri",sans-serif;background:var(--black);color:#eee8e4;line-height:1.7}
-header{position:sticky;top:0;background:rgba(11,10,10,.97);border-bottom:1px solid var(--line);padding:12px 16px;z-index:1;text-align:center}
-header b{display:block;letter-spacing:.5px}
-nav{display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:center}
-nav a{color:var(--gray);text-decoration:none;padding:4px 0}
-nav a:hover,nav a:focus{color:#fff;border-bottom:2px solid var(--c)}
-section{padding:48px max(16px,calc(50% - 380px));scroll-margin-top:80px}
-section:nth-of-type(odd){background:var(--choco)}
-section:nth-of-type(even){background:#181818}
-h2{border-left:5px solid var(--c);padding-left:12px;margin-bottom:18px}
-#home{text-align:center;padding-top:64px;padding-bottom:64px;background:linear-gradient(160deg,#0b0a0a,#2b1b14 60%,#333)}
-.avatar{width:160px;height:160px;border-radius:50%;border:4px solid var(--c);margin:0 auto 20px;display:grid;place-items:center;font-size:56px;overflow:hidden;background:var(--card)}
-.avatar img{width:100%;height:100%;object-fit:cover}
-h1{line-height:1.25;margin-bottom:10px}
-.role{color:#e3cbbb;font-weight:700}
-.soon{color:var(--gray);font-style:italic}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;overflow-wrap:anywhere}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--c);border-radius:99px;padding:4px 14px;background:var(--card)}
-.card a{color:inherit}
-footer{text-align:center;background:var(--black);color:var(--gray);padding:22px 16px;border-top:1px solid var(--line)}
-
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;text-align:left;padding:12px max(16px,calc(50% - 500px))}
-.brand{color:#fff;text-decoration:none;font-size:22px;font-weight:800;line-height:1.2}
-.brand span{color:var(--c)}
-.brand small{display:block;font-size:11px;font-weight:400;color:var(--gray)}
-#menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;color:#fff;font-size:22px;padding:4px 12px;cursor:pointer}
-nav a{border-bottom:2px solid transparent}
-nav a.active{color:#fff;border-color:var(--c)}
-#home{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center}
-h1{font-size:clamp(32px,6vw,56px)}
-.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
-.actions a{padding:11px 26px;border-radius:99px;border:1px solid var(--c);color:#fff;text-decoration:none;font-weight:600}
-.actions a:first-child{background:var(--c);color:#140d09}
-@media(max-width:640px){
-#menu{display:block}
-nav{display:none;width:100%;flex-direction:column;margin-top:10px}
-nav.open{display:flex}
-nav a{padding:10px 0}
-}
-section:not(#home){min-height:65vh}
-#contact{min-height:calc(100vh - 140px)}
+:root{--black:#0b0a0a;--choco:#2b1b14;--card:#22201f;--line:#594333;--gray:#bdb6b1;--c:#a98266;--cream:#eee8e4;--soft:#d9c7ba;--max:1120px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:92px}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--black);color:var(--cream);line-height:1.7}a{color:inherit}button{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(11,10,10,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(169,130,102,.22)}.head{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{text-decoration:none;font-size:20px;font-weight:800;letter-spacing:-.6px}.brand span{color:var(--c)}.brand small{display:block;font-size:10px;line-height:1.2;letter-spacing:1.7px;text-transform:uppercase;color:var(--gray);font-weight:600;margin-top:3px}
+nav{display:flex;align-items:center;gap:25px}nav a{text-decoration:none;color:var(--gray);font-size:13px;font-weight:650;transition:.2s;padding:8px 0;border-bottom:2px solid transparent}nav a:hover,nav a.active{color:#fff;border-color:var(--c)}#menu{display:none;background:transparent;border:1px solid var(--line);border-radius:10px;color:#fff;padding:8px 12px;font-size:19px}
+.hero{position:relative;overflow:hidden;min-height:620px;display:flex;align-items:center;background:radial-gradient(ellipse at 80% 42%,rgba(169,130,102,.16),transparent 38%),linear-gradient(125deg,#0b0a0a 5%,#21150f 100%);border-bottom:1px solid rgba(169,130,102,.16)}.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(169,130,102,.12);border-radius:50%;right:-170px;top:70px;box-shadow:0 0 0 45px rgba(169,130,102,.025),0 0 0 90px rgba(169,130,102,.02);pointer-events:none}.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:70px;padding-block:90px}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--soft);font-size:11px;font-weight:750;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--c)}h1{font-size:clamp(42px,6.4vw,76px);line-height:1.06;letter-spacing:-2.8px;max-width:720px}h1 span{color:var(--c)}.hero-role{font-size:17px;color:var(--soft);font-weight:650;margin-top:20px}.hero-tagline{color:var(--gray);font-size:15px;max-width:570px;margin-top:13px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 23px;border-radius:7px;text-decoration:none;font-size:13px;font-weight:750;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px)}.btn.primary{background:var(--c);color:#160f0b;border:1px solid var(--c)}.btn.secondary{border:1px solid var(--line);color:var(--cream)}.btn.secondary:hover{background:rgba(169,130,102,.12)}
+.profile-frame{justify-self:center;width:min(100%,310px);aspect-ratio:4/5;border:1px solid var(--line);padding:12px;border-radius:16px;background:rgba(42,42,42,.58);box-shadow:0 24px 70px rgba(0,0,0,.35);position:relative}.profile-frame:before{content:"";position:absolute;inset:22px -10px -10px 22px;border:1px solid rgba(169,130,102,.5);border-radius:14px;z-index:-1}.avatar{width:100%;height:100%;border-radius:9px;background:linear-gradient(145deg,#34241b,#171413);display:grid;place-items:center;overflow:hidden;color:var(--c);font-size:92px;font-weight:800}.avatar img{width:100%;height:100%;object-fit:cover}
+.section{padding:88px 0;scroll-margin-top:85px}.section.alt{background:#151312}.section-head{margin-bottom:32px}.kicker{color:var(--c);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}.section h2{font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-1.1px}.section-intro{color:var(--gray);max-width:650px;margin-top:12px;font-size:14px}.about-grid{display:grid;grid-template-columns:.55fr 1.45fr;gap:50px;align-items:start}.about-label{color:var(--c);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding-top:7px}.about-copy{font-size:17px;color:#ded5cf;line-height:1.95;white-space:pre-line}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{padding:24px;border:1px solid rgba(169,130,102,.24);border-radius:12px;background:linear-gradient(145deg,rgba(42,42,42,.92),rgba(28,25,23,.96));min-width:0;transition:border-color .2s,transform .2s}.card:hover{border-color:var(--c);transform:translateY(-3px)}.card-year{font-size:11px;color:var(--c);font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.card h3{font-size:18px;margin:8px 0 5px;line-height:1.4}.card p{font-size:13px;color:var(--gray);white-space:pre-line}.chips{display:flex;flex-wrap:wrap;gap:11px}.chip{padding:9px 16px;border:1px solid var(--line);border-radius:7px;background:rgba(42,42,42,.7);color:#e7ddd6;font-size:13px;font-weight:650}.empty{color:var(--gray);font-size:14px;font-style:italic}
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.contact-card{display:block;text-decoration:none;padding:20px;border:1px solid rgba(169,130,102,.25);border-radius:10px;background:var(--card);overflow-wrap:anywhere}.contact-card small{display:block;color:var(--c);font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px}.contact-card strong{font-size:13px;font-weight:650}.contact-card:hover{border-color:var(--c)}
+footer{padding:28px 0;border-top:1px solid rgba(169,130,102,.2);color:var(--gray);font-size:12px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.foot strong{color:var(--soft)}
+@media(max-width:760px){.wrap{width:min(100% - 32px,var(--max))}.head{min-height:68px;flex-wrap:wrap;padding-block:10px}#menu{display:block}nav{display:none;order:3;width:100%;align-items:stretch;flex-direction:column;gap:0;padding:4px 0 10px}nav.open{display:flex}nav a{padding:11px 4px;border-bottom:1px solid rgba(169,130,102,.12)}.hero{min-height:unset}.hero-inner{grid-template-columns:1fr;gap:42px;padding-block:70px;text-align:center}.hero-copy{display:flex;align-items:center;flex-direction:column}.hero-tagline{max-width:520px}.profile-frame{width:min(66%,260px);grid-row:1}.hero:after{right:-260px}.section{padding:66px 0}.about-grid{grid-template-columns:1fr;gap:12px}.about-copy{font-size:15px}.contact-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){h1{font-size:43px;letter-spacing:-1.8px}.hero-role{font-size:15px}.hero-actions{width:100%;justify-content:center}.btn{flex:1;padding-inline:14px}.cards{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.section{padding:58px 0}.profile-frame{width:min(68%,230px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="#home">Sajin<span>.</span><small>TalentVerse Bangladesh</small></a><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button><nav id="nav"></nav></header>
+<header><div class="wrap head"><a class="brand" href="#home">SAJIN<span>.</span><small>TalentVerse Bangladesh</small></a><button id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">☰</button><nav id="nav" aria-label="Main navigation"></nav></div></header>
 <main id="main"></main>
-<footer>© 2026 TalentVerse Bangladesh · Member Portfolio</footer>
+<footer><div class="wrap foot"><span>© <span id="year"></span> <strong>Sahriar Islam Sajin</strong></span><span>Personal Portfolio · TalentVerse Bangladesh</span></div></footer>
 <script src="data.js"></script>
 <script>
 function render(){
-const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
-const main=document.getElementById("main"),nav=document.getElementById("nav");
-function section(key,label,nodes){
-  if(!nodes.length)nodes=[el("p","Coming soon","soon")];
-  const s=el("section");s.id=key;
-  if(key!=="home")s.append(el("h2",label));
-  s.append(...nodes);main.append(s);
-  const a=el("a",label);a.href="#"+key;nav.append(a);
-}
-const cards=list=>(list||[]).map(x=>{const d=el("div","","card");d.append(el("small",x.year),el("h3",x.title),el("p",x.note));return d});
-{
-  const m=M;
-  const av=el("div",Array.from(m.name)[0],"avatar");
-  if(m.photo){const i=el("img");i.src=m.photo;i.alt=m.name;i.onload=()=>av.replaceChildren(i)}
-  section("home","Home",[av,el("h1",m.name),el("p",m.role,"role"),...(m.tagline?[el("p",m.tagline)]:[])]);
-  const act=el("div","","actions");
-  [["About Me","#about"],["Contact Me","#contact"]].forEach(([t,u])=>{const a=el("a",t);a.href=u;act.append(a)});
-  document.getElementById("home").append(act);
-  section("about","About",m.about?[el("p",m.about)]:[]);
-  section("education","Education",cards(m.education));
-  const chips=el("div","","chips");(m.skills||[]).forEach(s=>chips.append(el("span",s,"chip")));
-  section("skills","Skills",chips.children.length?[chips]:[]);
-  section("achievements","Achievements",cards(m.achievements));
-  const contacts=Object.entries(m.contact||{}).filter(([,v])=>v).map(([k,v])=>{
-    const d=el("div","","card"),a=el("a",k+": "+v);
-    if(k==="email")a.href="mailto:"+v;else if(/^https:\/\//.test(v))a.href=v;
-    d.append(a);return d});
-  section("contact","Contact",contacts);
-}
-
-const btn=document.getElementById("menu");
-const toggle=o=>{nav.classList.toggle("open",o);btn.setAttribute("aria-expanded",o)};
-btn.onclick=()=>toggle(!nav.classList.contains("open"));
-nav.onclick=()=>toggle(false);
-const spy=()=>{
-  let cur="home";
-  main.querySelectorAll("section").forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s.id});
-  if(innerHeight+scrollY>=document.body.scrollHeight-2)cur="contact";
-  nav.querySelectorAll("a").forEach(a=>a.classList.toggle("active",a.hash==="#"+cur));
-};
-addEventListener("scroll",spy,{passive:true});spy();
+ const main=document.getElementById('main'),nav=document.getElementById('nav');main.replaceChildren();nav.replaceChildren();
+ const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined&&txt!==null)e.textContent=txt;if(cls)e.className=cls;return e};
+ const m=window.M||{};const name=m.name||'Sahriar Islam Sajin';
+ const section=(id,label,kicker,content,alt=false)=>{const s=el('section',null,'section'+(alt?' alt':''));s.id=id;const w=el('div',null,'wrap');const head=el('div',null,'section-head');head.append(el('p',kicker,'kicker'),el('h2',label));w.append(head,content);s.append(w);main.append(s);const a=el('a',label);a.href='#'+id;nav.append(a)};
+ const hero=el('section',null,'hero');hero.id='home';const hw=el('div',null,'wrap hero-inner'),copy=el('div',null,'hero-copy');copy.append(el('p','PERSONAL PORTFOLIO','eyebrow'));
+ const h=el('h1');const first=name.split(' ')[0],rest=name.slice(first.length);h.append(document.createTextNode(first+' '));h.append(el('span',rest.trim()));copy.append(h,el('p',m.role||'Professional Profile','hero-role'));
+ if(m.tagline)copy.append(el('p',m.tagline,'hero-tagline'));
+ const actions=el('div',null,'hero-actions');[['Explore Profile','#about','primary'],['Get in Touch','#contact','secondary']].forEach(([t,u,c])=>{const a=el('a',t,'btn '+c);a.href=u;actions.append(a)});copy.append(actions);
+ const frame=el('div',null,'profile-frame'),av=el('div',Array.from(name)[0]||'S','avatar');if(m.photo){const img=el('img');img.src=m.photo;img.alt=name;img.onerror=()=>{av.textContent=Array.from(name)[0]||'S'};av.textContent='';av.append(img)}frame.append(av);hw.append(copy,frame);hero.append(hw);main.append(hero);
+ const about=el('div',null,'about-grid');about.append(el('p','A LITTLE INTRODUCTION','about-label'),el('p',m.about||'Profile information will be updated soon.','about-copy'));section('about','About Me','01 / INTRODUCTION',about,true);
+ const makeCards=(items)=>{if(!items||!items.length)return el('p','Details will be added soon.','empty');const grid=el('div',null,'cards');items.forEach(x=>{const c=el('article',null,'card');if(x.year)c.append(el('p',x.year,'card-year'));c.append(el('h3',x.title||''));if(x.note)c.append(el('p',x.note));grid.append(c)});return grid};
+ section('education','Education','02 / BACKGROUND',makeCards(m.education||[]));
+ const skills=el('div',null,'chips');(m.skills||[]).forEach(x=>skills.append(el('span',x,'chip')));if(!skills.children.length)skills.append(el('p','Skills will be added soon.','empty'));section('skills','Skills & Expertise','03 / CAPABILITIES',skills,true);
+ section('achievements','Achievements','04 / HIGHLIGHTS',makeCards(m.achievements||[]));
+ const contacts=el('div',null,'contact-grid');Object.entries(m.contact||{}).filter(([,v])=>v).forEach(([k,v])=>{const a=el('a',null,'contact-card');a.href=k==='email'?'mailto:'+v:v;a.target=k==='email'?'_self':'_blank';if(k!=='email')a.rel='noopener noreferrer';a.append(el('small',k),el('strong',v));contacts.append(a)});if(!contacts.children.length)contacts.append(el('p','Contact details will be updated soon.','empty'));section('contact','Let’s Connect','05 / CONTACT',contacts);
+ const btn=document.getElementById('menu');const toggle=open=>{nav.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close navigation':'Open navigation')};btn.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=e=>{if(e.target.closest('a'))toggle(false)};
+ const spy=()=>{let current='home';main.querySelectorAll('section').forEach(s=>{if(s.getBoundingClientRect().top<=150)current=s.id});nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+current))};addEventListener('scroll',spy,{passive:true});spy();document.getElementById('year').textContent=new Date().getFullYear();
 }
 </script>
 <script type="module">
-// Firebase থেকে তথ্য আনে; না পেলে data.js-এর তথ্য দেখায়
-async function load(){
-  const {firebaseConfig,MEMBER_ID,SDK}=await import("./firebase-config.js");
-  const [{initializeApp},fs]=await Promise.all([import(SDK+"firebase-app.js"),import(SDK+"firebase-firestore.js")]);
-  const app=initializeApp(firebaseConfig);
-  import(SDK+"firebase-analytics.js").then(a=>a.getAnalytics(app)).catch(()=>{});
-  const snap=await fs.getDoc(fs.doc(fs.getFirestore(app),"portfolios",MEMBER_ID));
-  return snap.exists()?snap.data():null;
-}
-try{
-  const d=await Promise.race([load(),new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),6000))]);
-  if(d)Object.assign(M,d);
-}catch(e){console.warn("Firebase:",e)}
-render();
-if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+async function load(){const {firebaseConfig,MEMBER_ID,SDK}=await import('./firebase-config.js');const [{initializeApp},fs]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-firestore.js')]);const app=initializeApp(firebaseConfig);const snap=await fs.getDoc(fs.doc(fs.getFirestore(app),'portfolios',MEMBER_ID));return snap.exists()?snap.data():null}
+try{const d=await Promise.race([load(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),6000))]);if(d)Object.assign(M,d)}catch(e){console.warn('Firebase profile load:',e)}render();if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 </script>
 </body>
 </html>
