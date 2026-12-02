@@ -12,7 +12,8 @@ main{max-width:640px;margin:auto;padding:24px 16px}
 label{display:block;margin:16px 0 4px;font-weight:600}
 input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #6b4a38;background:#2a2a2a;color:#fff;font:inherit}
 button{margin-top:24px;width:100%;padding:13px;border:0;border-radius:99px;background:#a98266;color:#140d09;font:700 16px system-ui;cursor:pointer}
-small{color:#bdb6b1}
+small{display:block;color:#bdb6b1;margin-bottom:4px}
+h2{font-size:18px;margin:34px 0 0;color:#e6c9ae;border-bottom:1px solid #3a2a20;padding-bottom:6px}
 </style>
 </head>
 <body>
@@ -25,20 +26,38 @@ small{color:#bdb6b1}
 <button>Log In</button>
 </form>
 <form id="f" hidden>
+<h2>মূল তথ্য</h2>
 <label for="name">নাম</label><input id="name" required>
-<label for="role">পদ</label><input id="role">
-<label for="photo">ছবির ফাইলের নাম</label><input id="photo">
+<label for="role">পদ (Home ও Intro-তে দেখায়)</label><input id="role">
+<label for="photo">ছবির ফাইলের নাম</label><small>যেমন: photo.jpg (repo-তে আপলোড করা)</small><input id="photo">
 <label for="tagline">Home-এর ছোট বাক্য</label><input id="tagline">
-<label for="about">About</label><textarea id="about" rows="4"></textarea>
-<label for="education">Education</label><small>প্রতি লাইনে একটি: সাল | প্রতিষ্ঠান | বিবরণ</small><textarea id="education" rows="4"></textarea>
-<label for="skills">Skills</label><small>প্রতি লাইনে একটি</small><textarea id="skills" rows="5"></textarea>
-<label for="achievements">Achievements</label><small>প্রতি লাইনে একটি: সাল | অর্জন | বিবরণ</small><textarea id="achievements" rows="4"></textarea>
+<label for="about">About</label><textarea id="about" rows="5"></textarea>
+<label for="cv">CV ফাইলের নাম বা লিংক</label><small>যেমন: cv.pdf (repo-তে আপলোড করা) — খালি থাকলে বাটন আসবে না</small><input id="cv">
+<label for="stats">Home-এর সংখ্যা (সর্বোচ্চ ৪টি)</label><small>প্রতি লাইনে একটি: সংখ্যা | লেখা — যেমন: 50+ | Events</small><textarea id="stats" rows="3"></textarea>
+
+<h2>TalentVerse Bangladesh</h2>
 <label for="tvRole">TVBD-তে পদ</label><input id="tvRole" placeholder="যেমন: CEO">
-<label for="tvDept">TVBD-তে বিভাগ</label><input id="tvDept" placeholder="যেমন: Executive Leadership (ঐচ্ছিক)">
+<label for="tvDept">TVBD-তে বিভাগ</label><input id="tvDept" placeholder="ঐচ্ছিক">
 <label for="tvDesc">TVBD-তে কাজের বর্ণনা</label><textarea id="tvDesc" rows="3"></textarea>
+<label for="experience">অন্যান্য অভিজ্ঞতা</label><small>প্রতি লাইনে একটি: সাল | পদ/প্রতিষ্ঠান | বিবরণ</small><textarea id="experience" rows="3"></textarea>
+
+<h2>অন্যান্য সেকশন (খালি থাকলে সেকশন দেখাবে না)</h2>
+<label for="education">Education</label><small>প্রতি লাইনে একটি: সাল | প্রতিষ্ঠান | বিবরণ</small><textarea id="education" rows="4"></textarea>
+<label for="projects">Projects / Work</label><small>প্রতি লাইনে একটি: নাম | বিবরণ | লিংক (লিংক ঐচ্ছিক)</small><textarea id="projects" rows="4"></textarea>
+<label for="skills">Skills</label><small>প্রতি লাইনে একটি</small><textarea id="skills" rows="4"></textarea>
+<label for="achievements">Achievements</label><small>প্রতি লাইনে একটি: সাল | অর্জন | বিবরণ</small><textarea id="achievements" rows="4"></textarea>
+<label for="gallery">Gallery</label><small>প্রতি লাইনে একটি: ছবির ফাইলের নাম | ক্যাপশন (ছবি repo-তে আপলোড করা)</small><textarea id="gallery" rows="4"></textarea>
+<label for="testimonials">Testimonials</label><small>প্রতি লাইনে একটি: মন্তব্য | নাম | পরিচয়</small><textarea id="testimonials" rows="4"></textarea>
+
+<h2>Contact</h2>
 <label for="email">Email</label><input id="email" type="email">
+<label for="phone">Phone</label><input id="phone" placeholder="8801XXXXXXXXX">
+<label for="whatsapp">WhatsApp নম্বর</label><small>দেশের কোডসহ, যেমন: 8801XXXXXXXXX</small><input id="whatsapp">
 <label for="facebook">Facebook লিংক</label><input id="facebook" type="url" placeholder="https://">
 <label for="linkedin">LinkedIn লিংক</label><input id="linkedin" type="url" placeholder="https://">
+<label for="instagram">Instagram লিংক</label><input id="instagram" type="url" placeholder="https://">
+<label for="youtube">YouTube লিংক</label><input id="youtube" type="url" placeholder="https://">
+<label for="x">X (Twitter) লিংক</label><input id="x" type="url" placeholder="https://">
 <button id="save">Save</button>
 <button type="button" id="out">Log Out</button>
 </form>
@@ -47,13 +66,24 @@ small{color:#bdb6b1}
 <script type="module">
 const $=i=>document.getElementById(i);
 const say=t=>$("msg").textContent=t;
-const text=["name","role","photo","tagline","about"],lists=["education","achievements"],links=["email","facebook","linkedin"];
+const text=["name","role","photo","tagline","about","cv"];
+const links=["email","phone","whatsapp","facebook","linkedin","instagram","youtube","x"];
+/* list fields: [firestore keys in line order, key used when the line has only one part] */
+const LISTS={
+  education:[["year","title","note"],"title"],
+  achievements:[["year","title","note"],"title"],
+  experience:[["year","title","note"],"title"],
+  projects:[["title","note","link"],"title"],
+  gallery:[["src","caption"],"src"],
+  testimonials:[["quote","name","role"],"quote"],
+  stats:[["value","label"],"value"]
+};
 function fill(m){
   text.forEach(k=>$(k).value=m[k]||"");
   links.forEach(k=>$(k).value=m.contact?.[k]||"");
   $("tvRole").value=m.tvbd?.role||"";$("tvDept").value=m.tvbd?.department||"";$("tvDesc").value=m.tvbd?.description||"";
   $("skills").value=(m.skills||[]).join("\n");
-  lists.forEach(k=>$(k).value=(m[k]||[]).map(x=>[x.year,x.title,x.note].join(" | ")).join("\n"));
+  Object.entries(LISTS).forEach(([k,[keys]])=>$(k).value=(m[k]||[]).map(x=>keys.map(c=>x[c]||"").join(" | ").replace(/(\s*\|\s*)+$/,"")).join("\n"));
 }
 const lines=k=>$(k).value.split("\n").map(s=>s.trim()).filter(Boolean);
 function read(){
@@ -62,10 +92,11 @@ function read(){
   links.forEach(k=>d.contact[k]=$(k).value.trim());
   d.tvbd={role:$("tvRole").value.trim(),department:$("tvDept").value.trim(),description:$("tvDesc").value.trim()};
   d.skills=lines("skills");
-  lists.forEach(k=>d[k]=lines(k).map(l=>{
-    const p=l.split("|").map(s=>s.trim());
-    if(p.length===1)return{year:"",title:p[0],note:""};
-    return{year:p[0],title:p[1],note:p.slice(2).join(" | ")};
+  Object.entries(LISTS).forEach(([k,[keys,single]])=>d[k]=lines(k).map(l=>{
+    const p=l.split("|").map(s=>s.trim()),o={};keys.forEach(c=>o[c]="");
+    if(p.length===1){o[single]=p[0];return o}
+    keys.forEach((c,i)=>o[c]=i===keys.length-1?p.slice(i).join(" | "):(p[i]||""));
+    return o;
   }));
   return d;
 }

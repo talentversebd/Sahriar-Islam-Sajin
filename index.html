@@ -203,6 +203,47 @@ footer li a:hover{color:#fff;padding-left:6px}
 #top.show{opacity:1;transform:none;pointer-events:auto}
 #top:hover{background:var(--c);color:#150e0a}
 
+/* ---------- Premium additions ---------- */
+.stats{display:flex;flex-wrap:wrap;gap:16px 38px;margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
+.stat b{display:block;font:700 32px/1.1 var(--serif);color:var(--c2)}
+.stat span{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gray)}
+.proj-grid,.quote-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.p-card,.quote{position:relative;padding:28px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(150deg,rgba(38,31,27,.92),rgba(22,19,17,.96));transition:transform .4s var(--ease),border-color .3s}
+.p-card:hover,.quote:hover{transform:translateY(-6px);border-color:var(--c)}
+.p-no{font:700 13px var(--sans);letter-spacing:2px;color:var(--c)}
+.p-card h3{font:700 20px/1.35 var(--serif);margin:8px 0}
+.p-card p{font-size:14px;color:var(--gray);white-space:pre-line}
+.p-link{display:inline-block;margin-top:14px;color:var(--c2);font-weight:700;font-size:13px;text-decoration:none;border-bottom:1px solid var(--c)}
+.quote blockquote{font:italic 500 16.5px/1.8 var(--serif);color:#e2d9d3;white-space:pre-line}
+.quote blockquote:before{content:"“";display:block;font:700 54px/.6 var(--serif);color:var(--c);opacity:.5;margin-bottom:10px}
+.quote figcaption{margin-top:16px;font-size:13px;color:var(--gray)}
+.quote figcaption b{color:var(--c2)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.gal button{padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#161312}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease)}
+.gal button:hover img{transform:scale(1.07)}
+.lb{position:fixed;inset:0;z-index:120;background:rgba(5,4,4,.95);display:grid;place-items:center;padding:24px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:82vh;border-radius:12px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.lb-cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:var(--soft);font-size:14px;padding:0 70px}
+.lb button{position:absolute;background:rgba(255,255,255,.08);border:1px solid var(--line);color:#fff;width:46px;height:46px;border-radius:50%;font-size:22px}
+.lb-x{top:18px;right:18px}.lb-n{top:50%;translate:0 -50%}.lb-p{left:14px}.lb-nx{right:14px}
+.linkbtn{background:none;border:0;color:var(--gray);font-size:14px;padding:0;transition:color .2s,padding .3s}
+.linkbtn:hover{color:#fff;padding-left:6px}
+.tv-card.spot{overflow:hidden}
+/* credit band above footer */
+.credit{position:relative;z-index:2;padding:54px 0 46px;text-align:center;overflow:hidden;background:linear-gradient(180deg,#0b0a0a,#080707)}
+.credit:before{content:"";position:absolute;left:50%;top:50%;width:560px;height:200px;translate:-50% -50%;background:radial-gradient(ellipse,rgba(74,222,128,.13),transparent 70%);pointer-events:none;animation:cglow 5s ease-in-out infinite}
+@keyframes cglow{0%,100%{opacity:.55;scale:1}50%{opacity:1;scale:1.12}}
+.credit-pill{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:18px 44px;border-radius:99px;text-decoration:none;overflow:hidden;border:1px solid rgba(74,222,128,.35);background:linear-gradient(150deg,rgba(74,222,128,.09),rgba(74,222,128,.02));box-shadow:0 0 0 6px rgba(74,222,128,.04),0 18px 50px rgba(0,0,0,.5),inset 0 0 30px rgba(74,222,128,.06);transition:transform .4s var(--ease),box-shadow .4s,border-color .3s}
+.credit-pill:hover{transform:translateY(-4px) scale(1.02);border-color:#4ade80;box-shadow:0 0 0 8px rgba(74,222,128,.07),0 22px 60px rgba(74,222,128,.22),inset 0 0 36px rgba(74,222,128,.1)}
+.credit-pill:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:sheen 4.5s ease-in-out infinite}
+@keyframes sheen{0%,55%{left:-60%}100%{left:130%}}
+.credit-pill small{font-size:10px;letter-spacing:3.2px;text-transform:uppercase;color:#9a948e;font-weight:700}
+.credit-pill b.dev{font:700 clamp(20px,5vw,26px)/1.2 var(--serif);border:0;background:linear-gradient(100deg,#22c55e 10%,#86efac 50%,#22c55e 90%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 5s linear infinite}
+.foot-bar{justify-content:center;text-align:center}
+@media(max-width:900px){.proj-grid,.quote-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.proj-grid,.quote-grid{grid-template-columns:1fr}.credit-pill{padding:16px 28px}.stats{gap:14px 28px;justify-content:center}}
+
 /* ---------- Responsive ---------- */
 @media(max-width:900px){
   .hero-inner{grid-template-columns:1fr;gap:56px;text-align:center;padding-bottom:110px}
@@ -272,6 +313,7 @@ footer li a:hover{color:#fff;padding-left:6px}
 </header>
 
 <main id="main"></main>
+<div id="credit"></div>
 <footer id="footer"></footer>
 <button id="top" type="button" aria-label="Back to top">↑</button>
 
@@ -281,11 +323,16 @@ const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const safeUrl=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:null}catch{return null}};
-const defaults={name:'Sahriar Islam Sajin',role:'CEO, TalentVerse Bangladesh',photo:'',tagline:'',about:'',education:[],skills:[],achievements:[],contact:{},tvbd:{}};
-const base=Object.assign({},defaults,typeof M!=='undefined'?M:{});
+const defaults={name:'Sahriar Islam Sajin',role:'CEO, TalentVerse Bangladesh',photo:'',tagline:'',about:'',education:[],skills:[],achievements:[],contact:{},tvbd:{},experience:[],projects:[],gallery:[],testimonials:[],stats:[],cv:''};
+try{history.scrollRestoration='manual'}catch(e){}
+if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+const CK='tvbd_portfolio_cache_v2';
+let cached=null;try{cached=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
+const base=Object.assign({},defaults,typeof M!=='undefined'?M:{},cached&&typeof cached==='object'?cached:{});
 
 /* ---------- Intro ---------- */
 function buildIntro(d){
+  $('iName').textContent='';
   $('iMono').textContent=Array.from(d.name)[0]||'S';
   $('iRole').textContent=d.role;
   let i=0;
@@ -307,20 +354,47 @@ async function loadRemote(){
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const remote=Promise.race([loadRemote(),sleep(4500).then(()=>{throw new Error('timeout')})]).catch(e=>{console.warn('Firebase profile load:',e);return null});
+/* intro always shows the latest saved name/role (admin changes apply immediately) */
+remote.then(data=>{
+  if(!data)return;
+  try{localStorage.setItem(CK,JSON.stringify(data))}catch(e){}
+  const m=Object.assign({},base,data);
+  if(m.name!==base.name||m.role!==base.role)buildIntro(m);
+});
 
 /* ---------- Render ---------- */
 const OFFICIAL='https://talentversebd.github.io/tvbd/';
 const DEV='https://fahad-abdur-rahman.github.io/ghost-leader/';
-const NAV=[['home','Home'],['about','About'],['education','Education'],['experience','Experience'],['skills','Skills'],['achievements','Achievements'],['contact','Contact']];
+const safeFile=u=>{u=(u||'').trim();if(!u)return null;if(/^https?:/i.test(u))return safeUrl(u);return /^[\w][\w\-. /]*$/.test(u)&&!u.includes('..')?encodeURI(u):null};
+const digits=v=>String(v||'').replace(/[^\d]/g,'');
+const CONTACT_ORDER=['email','phone','whatsapp','facebook','linkedin','instagram','youtube','x'];
+const CONTACT_LABEL={email:'Email',phone:'Phone',whatsapp:'WhatsApp',facebook:'Facebook',linkedin:'LinkedIn',instagram:'Instagram',youtube:'YouTube',x:'X (Twitter)'};
+function contactLinks(c){
+  const out=[];c=c||{};
+  CONTACT_ORDER.forEach(k=>{
+    const v=(c[k]||'').trim();if(!v)return;
+    let href=null,cta='Open profile ↗',ext=true;
+    if(k==='email'){if(/^[^\s@]+@[^\s@]+$/.test(v)){href='mailto:'+v;cta='Send a message →';ext=false}}
+    else if(k==='phone'){if(digits(v).length>=6){href='tel:+'+digits(v);cta='Call now →';ext=false}}
+    else if(k==='whatsapp'){if(digits(v).length>=7){href='https://wa.me/'+digits(v);cta='Chat on WhatsApp ↗'}}
+    else href=safeUrl(v);
+    if(href)out.push({k,label:CONTACT_LABEL[k],text:(k==='email'||k==='phone'||k==='whatsapp')?v:v.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),href,cta,ext});
+  });
+  return out;
+}
 function render(d){
   const main=$('main'),list=$('navList');
-  NAV.forEach(([id,label],i)=>{const li=el('li'),a=el('a',label);a.href='#'+id;a.style.setProperty('--i',i);li.append(a);list.append(li)});
-  {const li=el('li'),a=el('a','TVBD ↗','nav-ext');a.href=OFFICIAL;a.target='_blank';a.rel='noopener';a.style.setProperty('--i',NAV.length);li.append(a);list.append(li)}
+  const arr=x=>Array.isArray(x)?x:[];
   document.title=d.name+' | Personal Portfolio';
+  const desc=d.name+' — '+d.role+'.';
+  const md=document.querySelector('meta[name=description]');if(md)md.content=desc;
+  const ogt=document.querySelector('meta[property="og:title"]');if(ogt)ogt.content=d.name+' | Personal Portfolio';
+  const ogd=document.querySelector('meta[property="og:description"]');if(ogd)ogd.content=desc;
+  const links=contactLinks(d.contact);
 
   /* hero */
   const hero=el('section',null,'hero');hero.id='home';
-  ['gridbg'].forEach(c=>hero.append(el('div',null,c)));
+  hero.append(el('div',null,'gridbg'));
   ['o1','o2','o3'].forEach(c=>hero.append(el('div',null,'orb '+c)));
   const cv=el('canvas');cv.id='fx';cv.setAttribute('aria-hidden','true');hero.append(cv);
   const inner=el('div',null,'wrap hero-inner'),copy=el('div',null,'hero-copy');
@@ -331,28 +405,35 @@ function render(d){
   copy.append(eb,h,role);
   if(d.tagline){const t=el('p',d.tagline,'hero-tagline a');t.style.setProperty('--i',4);copy.append(t)}
   const act=el('div',null,'hero-actions a');act.style.setProperty('--i',5);
-  [['Explore Profile','#about','primary'],['Get in Touch','#contact','ghost']].forEach(([t,u,c])=>{const a=el('a',t,'btn '+c);a.href=u;act.append(a)});
+  const cvHref=safeFile(d.cv);
+  const acts=[['Explore Profile','#about','primary']];
+  if(links.length)acts.push(['Get in Touch','#contact','ghost']);
+  acts.forEach(([t,u,c])=>{const a=el('a',t,'btn '+c);a.href=u;act.append(a)});
+  if(cvHref){const a=el('a','Download CV ↓','btn ghost');a.href=cvHref;a.target='_blank';a.rel='noopener';a.setAttribute('download','');act.append(a)}
   copy.append(act);
+  const stats=arr(d.stats).filter(s=>s&&s.value);
+  if(stats.length){const st=el('div',null,'stats a');st.style.setProperty('--i',6);stats.slice(0,4).forEach(s=>{const x=el('div',null,'stat');x.append(el('b',s.value),el('span',s.label||''));st.append(x)});copy.append(st)}
   const vis=el('div',null,'visual a');vis.style.setProperty('--i',2);
   const frame=el('div',null,'frame'),av=el('div',Array.from(d.name)[0]||'S','avatar');
-  if(d.photo){const img=new Image();img.alt=d.name;img.decoding='async';img.onload=()=>{av.textContent='';av.append(img)};img.src=d.photo}
+  const ph=safeFile(d.photo);
+  if(ph){const img=new Image();img.alt=d.name;img.decoding='async';img.onload=()=>{av.textContent='';av.append(img)};img.src=ph}
   frame.append(av);
   const badge=el('div',null,'badge');badge.append(el('b','TalentVerse'),document.createTextNode('Bangladesh'));frame.append(badge);
   vis.append(frame);inner.append(copy,vis);hero.append(inner);
   const cue=el('a',null,'cue a');cue.href='#about';cue.style.setProperty('--i',7);cue.append(document.createTextNode('Scroll'),el('i'));hero.append(cue);
   main.append(hero);
 
-  /* generic section */
-  const section=(id,title,kicker,content,alt,intro)=>{
-    const s=el('section',null,'section'+(alt?' alt':''));s.id=id;
+  /* generic section (numbering and alternating background are automatic) */
+  const secs=[['home','Home']];
+  const section=(id,navLabel,title,tag,content,intro)=>{
+    const n=secs.length;secs.push([id,navLabel]);
+    const s=el('section',null,'section'+(n%2?'':' alt'));s.id=id;
     const w=el('div',null,'wrap'),head=el('div',null,'sec-head reveal');
-    head.append(el('p',kicker,'kicker'),el('h2',title));
+    head.append(el('p',String(n).padStart(2,'0')+' / '+tag,'kicker'),el('h2',title));
     if(intro)head.append(el('p',intro,'sec-intro'));
     w.append(head,content);s.append(w);main.append(s);
   };
-  const empty=t=>{const e=el('p',t,'empty reveal zoom');return e};
-  const timeline=(items,msg)=>{
-    if(!items||!items.length)return empty(msg);
+  const timeline=items=>{
     const tl=el('div',null,'tl reveal');
     items.forEach((x,i)=>{const c=el('article',null,'tl-item spot reveal');c.style.setProperty('--d',i%4);
       if(x.year)c.append(el('p',x.year,'tl-year'));c.append(el('h3',x.title||''));if(x.note)c.append(el('p',x.note));tl.append(c)});
@@ -365,41 +446,81 @@ function render(d){
   const facts=el('div',null,'facts spot reveal right'),dl=el('dl');
   [['Name',d.name],['Role',d.role],['Organization','TalentVerse Bangladesh']].forEach(([k,v])=>{const g=el('div');g.append(el('dt',k),el('dd',v));dl.append(g)});
   facts.append(dl);about.append(facts);
-  section('about','About Me','01 / Introduction',about,true);
+  section('about','About','About Me','Introduction',about);
 
-  section('education','Education','02 / Background',timeline(d.education,'Education details will be added soon.'),false);
+  const edu=arr(d.education).filter(x=>x&&x.title);
+  if(edu.length)section('education','Education','Education','Background',timeline(edu));
 
-  /* TalentVerse Bangladesh role (experience / organization) */
+  /* TalentVerse Bangladesh + other experience */
   const tv=Object.assign({role:'',department:'',description:''},d.tvbd||{});
   const tvRole=tv.role||(d.role||'').split(',')[0].trim()||'Member';
+  const xw=el('div');
   const card=el('div',null,'tv-card spot reveal');
   const timg=new Image();timg.src='logo.jpg';timg.alt='TalentVerse Bangladesh';timg.decoding='async';card.append(timg);
   const tb=el('div');tb.append(el('h3','TalentVerse Bangladesh'),el('p',tvRole,'tv-role'));
   if(tv.department)tb.append(el('p','Department: '+tv.department,'tv-dept'));
   if(tv.description)tb.append(el('p',tv.description,'tv-desc'));
   const ol=el('a','Visit Official Website ↗','official');ol.href=OFFICIAL;ol.target='_blank';ol.rel='noopener';tb.append(ol);
-  card.append(tb);
-  section('experience','Organization & Experience','03 / TalentVerse Bangladesh',card,true);
+  card.append(tb);xw.append(card);
+  const exp=arr(d.experience).filter(x=>x&&x.title);
+  if(exp.length){const t=timeline(exp);t.style.marginTop='34px';xw.append(t)}
+  section('experience','Experience','Organization & Experience','TalentVerse Bangladesh',xw);
 
-  const chips=el('div',null,'chips');
-  (d.skills||[]).forEach((x,i)=>{const c=el('span',x,'chip reveal zoom');c.style.setProperty('--d',i%6);chips.append(c)});
-  section('skills','Skills & Expertise','04 / Capabilities',chips.children.length?chips:empty('Skills will be added soon.'),false);
+  /* projects */
+  const pr=arr(d.projects).filter(x=>x&&x.title);
+  if(pr.length){
+    const g=el('div',null,'proj-grid');
+    pr.forEach((p,i)=>{const c=el('article',null,'p-card spot reveal');c.style.setProperty('--d',i%3);
+      c.append(el('span',String(i+1).padStart(2,'0'),'p-no'),el('h3',p.title));if(p.note)c.append(el('p',p.note));
+      const u=safeUrl(p.link||'');if(u){const a=el('a','View ↗','p-link');a.href=u;a.target='_blank';a.rel='noopener noreferrer';c.append(a)}
+      g.append(c)});
+    section('projects','Work','Projects & Work','Highlights',g);
+  }
 
-  section('achievements','Achievements','05 / Highlights',timeline(d.achievements,'Achievements will be added soon.'),true);
+  /* skills */
+  const sk=arr(d.skills).filter(Boolean);
+  if(sk.length){const chips=el('div',null,'chips');sk.forEach((x,i)=>{const c=el('span',x,'chip reveal zoom');c.style.setProperty('--d',i%6);chips.append(c)});section('skills','Skills','Skills & Expertise','Capabilities',chips)}
+
+  const ach=arr(d.achievements).filter(x=>x&&x.title);
+  if(ach.length)section('achievements','Achievements','Achievements','Highlights',timeline(ach));
+
+  /* gallery */
+  const gl=arr(d.gallery).map(x=>({src:safeFile(x&&x.src),cap:(x&&x.caption)||''})).filter(x=>x.src);
+  if(gl.length){
+    const g=el('div',null,'gal');
+    gl.forEach((x,i)=>{const b=el('button',null,'reveal zoom');b.type='button';b.style.setProperty('--d',i%4);b.setAttribute('aria-label',x.cap||('Open photo '+(i+1)));
+      const im=new Image();im.src=x.src;im.alt=x.cap;im.loading='lazy';im.decoding='async';b.append(im);
+      b.onclick=()=>openLightbox(gl,i);g.append(b)});
+    section('gallery','Gallery','Gallery','Moments',g);
+  }
+
+  /* testimonials */
+  const ts=arr(d.testimonials).filter(x=>x&&x.quote);
+  if(ts.length){
+    const g=el('div',null,'quote-grid');
+    ts.forEach((t,i)=>{const c=el('figure',null,'quote spot reveal');c.style.setProperty('--d',i%3);
+      c.append(el('blockquote',t.quote));const fc=el('figcaption');fc.append(el('b',t.name||''));if(t.role)fc.append(document.createTextNode(' · '+t.role));c.append(fc);g.append(c)});
+    section('testimonials','Testimonials','Testimonials','Kind Words',g);
+  }
 
   /* contact */
-  const links=[];
-  const labels={email:'Email',facebook:'Facebook',linkedin:'LinkedIn'};
-  Object.entries(d.contact||{}).forEach(([k,v])=>{
-    if(!v)return;
-    const href=k==='email'?(/^[^\s@]+@[^\s@]+$/.test(v)?'mailto:'+v:null):safeUrl(v);
-    if(href)links.push({k,label:labels[k]||(k[0].toUpperCase()+k.slice(1)),text:v.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),href});
-  });
-  const grid=el('div',null,'contact-grid');
-  links.forEach((l,i)=>{const a=el('a',null,'c-card spot reveal');a.style.setProperty('--d',i);a.href=l.href;
-    if(l.k!=='email'){a.target='_blank';a.rel='noopener noreferrer'}
-    a.append(el('small',l.label),el('strong',l.text),el('em',l.k==='email'?'Send a message →':'Open profile ↗'));grid.append(a)});
-  section('contact','Let’s Connect','06 / Contact',links.length?grid:empty('Contact details will be updated soon.'),false,links.length?'Reach out through any of the channels below.':'');
+  if(links.length){
+    const grid=el('div',null,'contact-grid');
+    links.forEach((l,i)=>{const a=el('a',null,'c-card spot reveal');a.style.setProperty('--d',i%3);a.href=l.href;
+      if(l.ext){a.target='_blank';a.rel='noopener noreferrer'}
+      a.append(el('small',l.label),el('strong',l.text),el('em',l.cta));grid.append(a)});
+    section('contact','Contact','Let’s Connect','Contact',grid,'Reach out through any of the channels below.');
+  }
+
+  /* nav */
+  secs.forEach(([id,label],i)=>{const li=el('li'),a=el('a',label);a.href='#'+id;a.style.setProperty('--i',i);li.append(a);list.append(li)});
+  {const li=el('li'),a=el('a','TVBD ↗','nav-ext');a.href=OFFICIAL;a.target='_blank';a.rel='noopener';a.style.setProperty('--i',secs.length);li.append(a);list.append(li)}
+
+  /* credit band (above footer) */
+  const cr=$('credit'),cw=el('div',null,'wrap');
+  const pill=el('a',null,'credit-pill');pill.href=DEV;pill.target='_blank';pill.rel='noopener noreferrer';pill.setAttribute('aria-label','Built and developed by Fahad Abdur Rahman');
+  pill.append(el('small','Built & developed by'),el('b','Fahad Abdur Rahman ↗','dev'));
+  cw.append(pill);cr.append(cw);
 
   /* footer */
   const f=$('footer'),fw=el('div',null,'wrap'),fg=el('div',null,'foot-grid');
@@ -410,18 +531,39 @@ function render(d){
   const fo=el('a','Visit TVBD Official Website ↗','official');fo.href=OFFICIAL;fo.target='_blank';fo.rel='noopener';fo.style.marginTop='18px';
   fb.append(br,el('p',d.name+' — '+d.role+'.'),el('p','TalentVerse Bangladesh is a youth platform that develops talent and leadership through olympiads, quizzes, workshops and training. Better Youth, Better Tomorrow.'),fo);
   const q=el('div'),qu=el('ul');q.append(el('h4','Quick Links'),qu);
-  NAV.forEach(([id,label])=>{const li=el('li'),a=el('a',label);a.href='#'+id;li.append(a);qu.append(li)});
+  secs.forEach(([id,label])=>{const li=el('li'),a=el('a',label);a.href='#'+id;li.append(a);qu.append(li)});
   const cn=el('div'),cu=el('ul');cn.append(el('h4','Connect'),cu);
   {const li=el('li'),a=el('a','TalentVerse Bangladesh');a.href=OFFICIAL;a.target='_blank';a.rel='noopener';li.append(a);cu.append(li)}
-  if(links.length)links.forEach(l=>{const li=el('li'),a=el('a',l.label);a.href=l.href;if(l.k!=='email'){a.target='_blank';a.rel='noopener noreferrer'}li.append(a);cu.append(li)});
-  
+  links.forEach(l=>{const li=el('li'),a=el('a',l.label);a.href=l.href;if(l.ext){a.target='_blank';a.rel='noopener noreferrer'}li.append(a);cu.append(li)});
+  {const li=el('li'),b=el('button','Share this portfolio','linkbtn');b.type='button';
+    b.onclick=async()=>{const u=location.href.split('#')[0];try{if(navigator.share){await navigator.share({title:d.name,text:desc,url:u})}else{await navigator.clipboard.writeText(u);b.textContent='Link copied ✓';setTimeout(()=>b.textContent='Share this portfolio',2200)}}catch(e){}};
+    li.append(b);cu.append(li)}
   fg.append(fb,q,cn);
   const bar=el('div',null,'foot-bar');
   const left=el('span');left.append(document.createTextNode('© '+new Date().getFullYear()+' '),el('strong',d.name),document.createTextNode('. All rights reserved.'));
-  const dev=el('span');dev.append(document.createTextNode('Built & developed by '));
-  const da=el('a','Fahad Abdur Rahman','dev');da.href=DEV;da.target='_blank';da.rel='noopener';dev.append(da);
-  bar.append(left,dev);
+  bar.append(left);
   fw.append(fg,bar);f.append(fw);
+
+  /* structured data (search engines) */
+  try{
+    const ld={'@context':'https://schema.org','@type':'Person',name:d.name,jobTitle:d.role,worksFor:{'@type':'Organization',name:'TalentVerse Bangladesh',url:OFFICIAL},sameAs:links.filter(l=>l.ext&&l.k!=='whatsapp').map(l=>l.href)};
+    const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(ld);document.head.append(s);
+  }catch(e){}
+}
+
+/* ---------- Lightbox ---------- */
+function openLightbox(items,start){
+  let i=start;
+  const lb=el('div',null,'lb');lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
+  const im=new Image(),cap=el('p',null,'lb-cap');
+  const show=()=>{im.src=items[i].src;im.alt=items[i].cap;cap.textContent=items[i].cap};
+  const close=()=>{lb.remove();document.body.classList.remove('lock');removeEventListener('keydown',key)};
+  const go=n=>{i=(i+n+items.length)%items.length;show()};
+  const key=e=>{if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)};
+  const mk=(t,c,fn,l)=>{const b=el('button',t,c);b.type='button';b.setAttribute('aria-label',l);b.onclick=e=>{e.stopPropagation();fn()};return b};
+  lb.append(mk('✕','lb-x',close,'Close'),im,cap);
+  if(items.length>1)lb.append(mk('‹','lb-n lb-p',()=>go(-1),'Previous'),mk('›','lb-n lb-nx',()=>go(1),'Next'));
+  lb.onclick=close;addEventListener('keydown',key);document.body.classList.add('lock');document.body.append(lb);show();
 }
 
 /* ---------- Behaviours ---------- */
@@ -506,16 +648,17 @@ function finishIntro(){
   document.body.classList.remove('loading');
   setTimeout(()=>document.body.classList.add('ready'),reduce?0:350);
   setTimeout(()=>intro.remove(),1700);
-  if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),50)}
+  scrollTo({top:0,left:0,behavior:'instant'});
 }
 let skipNow;const skipped=new Promise(r=>skipNow=r);
 $('introSkip').onclick=()=>skipNow();
 setTimeout(()=>{document.body.classList.add('ready')},9000); // failsafe
 
 (async()=>{
-  const minIntro=reduce?0:(location.hash?600:2600);
+  const minIntro=reduce?0:2600;
   const [data]=await Promise.all([remote,Promise.race([sleep(minIntro),skipped])]);
   render(Object.assign({},base,data||{}));
+  scrollTo({top:0,left:0,behavior:'instant'});
   behaviours();
   finishIntro();
 })();
