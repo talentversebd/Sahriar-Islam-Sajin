@@ -33,6 +33,9 @@ small{color:#bdb6b1}
 <label for="education">Education</label><small>প্রতি লাইনে একটি: সাল | প্রতিষ্ঠান | বিবরণ</small><textarea id="education" rows="4"></textarea>
 <label for="skills">Skills</label><small>প্রতি লাইনে একটি</small><textarea id="skills" rows="5"></textarea>
 <label for="achievements">Achievements</label><small>প্রতি লাইনে একটি: সাল | অর্জন | বিবরণ</small><textarea id="achievements" rows="4"></textarea>
+<label for="tvRole">TVBD-তে পদ</label><input id="tvRole" placeholder="যেমন: CEO">
+<label for="tvDept">TVBD-তে বিভাগ</label><input id="tvDept" placeholder="যেমন: Executive Leadership (ঐচ্ছিক)">
+<label for="tvDesc">TVBD-তে কাজের বর্ণনা</label><textarea id="tvDesc" rows="3"></textarea>
 <label for="email">Email</label><input id="email" type="email">
 <label for="facebook">Facebook লিংক</label><input id="facebook" type="url" placeholder="https://">
 <label for="linkedin">LinkedIn লিংক</label><input id="linkedin" type="url" placeholder="https://">
@@ -48,6 +51,7 @@ const text=["name","role","photo","tagline","about"],lists=["education","achieve
 function fill(m){
   text.forEach(k=>$(k).value=m[k]||"");
   links.forEach(k=>$(k).value=m.contact?.[k]||"");
+  $("tvRole").value=m.tvbd?.role||"";$("tvDept").value=m.tvbd?.department||"";$("tvDesc").value=m.tvbd?.description||"";
   $("skills").value=(m.skills||[]).join("\n");
   lists.forEach(k=>$(k).value=(m[k]||[]).map(x=>[x.year,x.title,x.note].join(" | ")).join("\n"));
 }
@@ -56,6 +60,7 @@ function read(){
   const d={contact:{}};
   text.forEach(k=>d[k]=$(k).value.trim());
   links.forEach(k=>d.contact[k]=$(k).value.trim());
+  d.tvbd={role:$("tvRole").value.trim(),department:$("tvDept").value.trim(),description:$("tvDesc").value.trim()};
   d.skills=lines("skills");
   lists.forEach(k=>d[k]=lines(k).map(l=>{
     const p=l.split("|").map(s=>s.trim());

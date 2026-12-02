@@ -7,6 +7,11 @@ const M = {
   "education": [],
   "skills": [],
   "achievements": [],
+  "tvbd": {
+    "role": "CEO",
+    "department": "",
+    "description": ""
+  },
   "contact": {
     "email": "",
     "facebook": "",
